@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kharagpur College Store - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+
+    <header class="admin-header">
+        <h1>Kharagpur College Store - Admin Control Panel</h1>
+        <p>Manage Campus Orders & Collections</p>
+    </header>
+
+    <main class="admin-container">
+        <section class="stats-grid">
+            <div class="stats-card">
+                <h3>Total Orders</h3>
+                <p id="stat-total-orders">0</p>
+            </div>
+            <div class="stats-card revenue">
+                <h3>Total Earnings</h3>
+                <p id="stat-total-revenue">₹0</p>
+            </div>
+        </section>
+
+        <section class="orders-section">
+            <h2>🛒 Live Student Orders</h2>
+            <div style="overflow-x: auto;">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Student Name</th>
+                            <th>Roll Number</th>
+                            <th>Hostel / Pickup</th>
+                            <th>Items Ordered</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-rows">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="admin-app.js"></script>
+</body>
+</html>

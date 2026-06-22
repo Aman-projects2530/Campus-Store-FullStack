@@ -1,0 +1,215 @@
+/* ==========================================================================
+   1. Base Styles & Variables
+   ========================================================================== */
+:root {
+    --primary-color: #004085;
+    --accent-color: #ffc107;
+    --bg-color: #f8f9fa;
+    --text-color: #333;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding-bottom: 90px; /* Mobile par neeche floating bar ke liye space */
+}
+
+/* ==========================================================================
+   2. Header Section (Ab Ekdam Alag Rahega)
+   ========================================================================== */
+.main-header {
+    background-color: var(--primary-color);
+    color: var(--white) !important;
+    text-align: center;
+    padding: 40px 15px;
+    width: 100%;
+    display: block; /* Strict block layout */
+    position: relative;
+    z-index: 1;
+}
+
+.main-header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--white) !important;
+    margin-bottom: 8px;
+}
+
+.main-header p {
+    font-size: 1rem;
+    color: var(--accent-color) !important;
+    font-weight: 500;
+}
+
+/* Container */
+.container {
+    padding: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.announcement {
+    background-color: #e2f0d9;
+    color: #385723;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 10px;
+}
+
+/* ==========================================================================
+   3. Product Cards Layout (Default Mobile: 1 Column)
+   ========================================================================== */
+.products-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.product-card img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    background-color: #f1f1f1;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.product-card h3 {
+    font-size: 1.1rem;
+    margin: 12px 0 6px 0;
+}
+
+.product-card .price {
+    font-size: 1.2rem;
+    color: #28a745;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.btn-add {
+    background-color: var(--accent-color);
+    color: #000;
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.btn-add:hover {
+    background-color: #e0a800;
+}
+
+/* ==========================================================================
+   4. Floating Cart Bar (Mobile vs Desktop Layout)
+   ========================================================================== */
+/* Mobile par Default: Bottom sticky footer */
+.floating-cart-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--primary-color);
+    padding: 15px;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.15);
+    z-index: 9999; /* Sabse upar dikhane ke liye */
+}
+
+.cart-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.badge {
+    background-color: var(--accent-color);
+    color: black;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   5. Desktop Screen Media Query Fixes (Width > 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .main-header h1 {
+        font-size: 2.8rem;
+    }
+    
+    /* Desktop par items grid automatically row columns me divide ho jayenge */
+    .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+    }
+    
+    /* DESKTOP FIX: Yellow button ab pure screen ke bilkul right-center corner me float karega bina header ko touch kiye */
+    .floating-cart-bar {
+        position: fixed;
+        top: 30px;
+        right: 30px;
+        bottom: auto;
+        left: auto;
+        width: auto;
+        background: transparent;
+        box-shadow: none;
+        z-index: 10000;
+    }
+    
+    .cart-link {
+        background-color: var(--accent-color);
+        color: black;
+        padding: 12px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .badge {
+        background-color: var(--primary-color);
+        color: white;
+        margin-left: 10px;
+    }
+    
+    body {
+        padding-bottom: 0; /* Desktop par bottom space nahi chahiye */
+    }
+}

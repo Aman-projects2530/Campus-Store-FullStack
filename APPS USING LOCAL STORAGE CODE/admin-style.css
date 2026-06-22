@@ -1,0 +1,37 @@
+:root {
+    --primary-color: #004085;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --bg-color: #f1f3f5;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-shadow: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background-color: var(--bg-color); color: #333; padding: 20px; }
+
+.admin-header { background-color: var(--primary-color); color: var(--white); padding: 20px; text-align: center; border-radius: 6px; margin-bottom: 25px; }
+
+/* Stats Analytics Row */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 25px; }
+.stats-card { background: var(--white); padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center; }
+.stats-card h3 { font-size: 1rem; color: #666; margin-bottom: 8px; }
+.stats-card p { font-size: 2rem; font-weight: bold; color: var(--primary-color); }
+.stats-card.revenue p { color: var(--success-color); }
+
+/* Table Styling */
+.orders-section { background: var(--white); padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.orders-section h2 { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #eee; }
+
+.orders-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+.orders-table th, .orders-table td { padding: 12px 15px; border-bottom: 1px solid #dee2e6; }
+.orders-table th { background-color: #f8f9fa; font-weight: 600; color: #495057; }
+
+/* Status Badges */
+.status-badge { padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+.status-badge.pending { background-color: #fff3cd; color: #856404; }
+.status-badge.completed { background-color: #d4edda; color: #155724; }
+
+/* Action Button */
+.btn-action { background-color: var(--success-color); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+.btn-action:hover { background-color: #218838; }
+.btn-disabled { background-color: #ccc; color: #666; cursor: not-allowed; }
